@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Calculadora gratuita do Barba 3D: descubra quanto cobrar pela sua peça impressa em 3D, com filamento, luz, desgaste, seu tempo e as taxas da Shopee e do Mercado Livre.">
+<meta property="og:title" content="Quanto cobrar pela sua peça 3D | Barba 3D">
+<meta property="og:description" content="Calcule o preço da sua peça 3D com filamento, luz, desgaste e taxas da Shopee e do Mercado Livre.">
+<title>Calculadora de Preço 3D | Barba 3D</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--y:#F5C800;--k:#0F0F0F;--bg:light-dark(#ffffff,#111111);--ink:light-dark(#0F0F0F,#f4f4f0);--mut:light-dark(#5b5b55,#a9a9a2);--pan:light-dark(#f6f5ef,#1b1b1a);--line:light-dark(#dedcd2,#33332f);--ok:light-dark(#14853b,#4fd17a);--bad:light-dark(#c62b1f,#ff7a6b)}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;margin:0;overflow-x:clip}
+.pad{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.top{background:var(--y);color:var(--k);padding-top:calc(env(safe-area-inset-top,0px) + 28px);padding-bottom:24px}
+.top .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap}
+h1{font:900 clamp(32px,5vw,50px)/1.02 Archivo,sans-serif;letter-spacing:-.02em;margin:0}
+.top p{margin:6px 0 0;font-weight:500;max-width:52ch}
+.brand{font:900 18px Archivo,sans-serif;background:var(--k);color:var(--y);padding:8px 14px;border-radius:8px;white-space:nowrap}
+main{max-width:1240px;margin:0 auto;padding-block:28px 40px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:28px;align-items:start}
+.card{background:var(--pan);border:1px solid var(--line);border-radius:14px;padding:18px}
+.card+.card{margin-top:16px}
+h2{font:700 19px Archivo,sans-serif;margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 14px}
+label{display:block;font-size:14px;font-weight:600}
+label small{display:block;font-weight:400;color:var(--mut);font-size:13px}
+.f{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);margin-top:4px}
+.f:focus-within{border-color:var(--ink)}
+.f span{padding:0 10px;color:var(--mut);font-size:14px;white-space:nowrap}
+input,select{font:16px Inter,sans-serif;color:var(--ink);background:transparent;border:0;outline:0;padding:10px;width:100%;min-height:44px}
+select{border:1.5px solid var(--line);border-radius:10px;background:var(--bg);margin-top:4px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:600 14px Inter,sans-serif;border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:999px;padding:10px 14px;min-height:44px;cursor:pointer}
+.chips button[aria-pressed=true]{background:var(--k);color:var(--y);border-color:var(--k)}
+.side{position:sticky;top:calc(env(safe-area-inset-top,0px) + 16px)}
+.tag{background:var(--k);color:#fff;border-radius:18px;padding:22px;position:relative;overflow:hidden}
+.tag::before{content:"";position:absolute;right:22px;top:22px;width:16px;height:16px;border-radius:50%;background:var(--bg);box-shadow:0 0 0 3px var(--y)}
+.tag .lab{color:var(--y);font-weight:600;font-size:15px}
+.price{font:900 clamp(48px,7vw,76px)/1 Archivo,sans-serif;letter-spacing:-.03em;margin:6px 0 4px;white-space:nowrap}
+.tag .sub{color:#cfcfc8;font-size:14px}
+.bar{display:flex;height:26px;border-radius:6px;overflow:hidden;margin:18px 0 10px;background:#2a2a28}
+.bar i{display:block;height:100%}
+.leg{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 10px;font-size:14px;align-items:center}
+.leg b{width:12px;height:12px;border-radius:3px;display:block}
+.leg span:last-child{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px;border-top:1px solid #333;padding-top:14px}
+.sum div{font-size:13px;color:#cfcfc8}
+.sum strong{display:block;font:700 20px Archivo,sans-serif;color:#fff;white-space:nowrap}
+.sum .g strong{color:#4fd17a}
+.btn{display:block;width:100%;margin-top:16px;font:700 16px Inter,sans-serif;background:var(--y);color:var(--k);border:0;border-radius:10px;padding:14px;min-height:48px;cursor:pointer}
+.btn:active{transform:translateY(1px)}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:right;padding:8px 6px;border-bottom:1px solid var(--line);white-space:nowrap;font-variant-numeric:tabular-nums}
+th:first-child,td:first-child{text-align:left;white-space:normal}
+th{font-weight:600;color:var(--mut)}
+tr.on td{font-weight:700}
+.pos{color:var(--ok)}.neg{color:var(--bad)}
+.note{font-size:13px;color:var(--mut);margin:10px 0 0}
+.toast{font-size:14px;color:var(--y);text-align:center;margin-top:8px;min-height:20px}
+footer{background:var(--k);color:#fff;padding-block:26px}
+footer .in{max-width:1240px;margin:0 auto;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a{color:var(--y);font-weight:700}
+.mini{display:none}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}.side{position:static}.mini{display:flex;position:sticky;top:0;z-index:5;background:var(--k);color:#fff;justify-content:space-between;align-items:center;padding-block:10px;padding-top:calc(env(safe-area-inset-top,0px) + 10px)}.mini strong{font:900 24px Archivo,sans-serif;color:var(--y)}}
+@media(max-width:460px){.grid{grid-template-columns:minmax(0,1fr)}.sum strong{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="top pad">
+  <div class="in">
+    <div>
+      <h1>Quanto cobrar pela sua peça 3D</h1>
+      <p>Coloque peso, tempo e onde vai vender. A conta já inclui filamento, luz, desgaste da impressora, seu tempo e as taxas do marketplace.</p>
+    </div>
+    <div class="brand">BARBA 3D</div>
+  </div>
+</header>
+
+<div class="mini pad" aria-hidden="true"><span id="mCanal">Preço sugerido</span><strong id="mPrice">R$ 0,00</strong></div>
+
+<main class="pad">
+  <section>
+    <div class="card">
+      <h2>A peça</h2>
+      <div class="grid">
+        <label>Filamento usado<small>o fatiador mostra</small><div class="f"><input id="g" type="number" inputmode="decimal" min="0" step="1"><span>g</span></div></label>
+        <label>Preço do filamento<small>quanto você paga no rolo de 1 kg</small><div class="f"><span>R$</span><input id="kg" type="number" inputmode="decimal" min="0" step="1"><span>/kg</span></div></label>
+        <label>Tempo de impressão<small>horas</small><div class="f"><input id="h" type="number" inputmode="decimal" min="0" step="0.5"><span>h</span></div></label>
+        <label>Acabamento e montagem<small>seu tempo, em minutos</small><div class="f"><input id="min" type="number" inputmode="decimal" min="0" step="5"><span>min</span></div></label>
+        <label>Extras<small>embalagem, LED, ímã, parafuso</small><div class="f"><span>R$</span><input id="ext" type="number" inputmode="decimal" min="0" step="0.5"></div></label>
+        <label>Quantas peças<small>o preço sai por unidade</small><div class="f"><input id="qt" type="number" inputmode="numeric" min="1" step="1"><span>un.</span></div></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>A impressora</h2>
+      <div class="grid">
+        <label>Modelo<small>consumo médio aproximado</small><select id="pr"></select></label>
+        <label>Consumo médio<small>ajuste se você mediu na tomada</small><div class="f"><input id="w" type="number" inputmode="decimal" min="0" step="10"><span>W</span></div></label>
+        <label>Valor da luz<small>veja na sua conta, com impostos</small><div class="f"><span>R$</span><input id="kwh" type="number" inputmode="decimal" min="0" step="0.01"><span>/kWh</span></div></label>
+        <label>Quanto pagou na impressora<small>para recuperar o investimento</small><div class="f"><span>R$</span><input id="val" type="number" inputmode="decimal" min="0" step="100"></div></label>
+        <label>Vida útil esperada<small>horas de impressão até trocar</small><div class="f"><input id="vida" type="number" inputmode="decimal" min="1" step="500"><span>h</span></div></label>
+        <label>Manutenção<small>bico, placa, correia, por hora</small><div class="f"><span>R$</span><input id="man" type="number" inputmode="decimal" min="0" step="0.05"><span>/h</span></div></label>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>Lucro e venda</h2>
+      <div class="grid">
+        <label>Seu tempo vale<small>por hora de trabalho</small><div class="f"><span>R$</span><input id="mo" type="number" inputmode="decimal" min="0" step="1"><span>/h</span></div></label>
+        <label>Margem para falhas<small>impressão que dá errado</small><div class="f"><input id="fal" type="number" inputmode="decimal" min="0" step="1"><span>%</span></div></label>
+        <label>Lucro em cima do custo<small>100% = ganhar o mesmo que gastou</small><div class="f"><input id="luc" type="number" inputmode="decimal" min="0" step="5"><span>%</span></div></label>
+        <label>Imposto sobre a venda<small>MEI: 0% (DAS fixo)</small><div class="f"><input id="imp" type="number" inputmode="decimal" min="0" step="0.5"><span>%</span></div></label>
+      </div>
+      <p style="margin:16px 0 8px;font-weight:600;font-size:14px">Onde vai vender</p>
+      <div class="chips" id="chips"></div>
+    </div>
+
+    <div class="card">
+      <h2>O mesmo preço em cada canal</h2>
+      <div class="scroll"><table id="tab"></table></div>
+      <p class="note">Shopee: 20% + R$ 4 até R$ 79,99 e 14% + R$ 16 a R$ 26 acima disso (tabela de mar/2026). Mercado Livre: comissão de 11% a 14% no Clássico e de 15% a 18% no Premium, conforme a categoria. Abaixo de R$ 79, ainda cobra um custo por envio que depende do peso (aqui usamos R$ 6,50; confira no simulador do ML). Taxas mudam: confira antes de anunciar.</p>
+      <div class="grid" style="margin-top:12px">
+        <label>Comissão ML Clássico<div class="f"><input id="mlc" type="number" inputmode="decimal" step="0.5"><span>%</span></div></label>
+        <label>Comissão ML Premium<div class="f"><input id="mlp" type="number" inputmode="decimal" step="0.5"><span>%</span></div></label>
+        <label>Custo fixo ML (abaixo de R$ 79)<div class="f"><span>R$</span><input id="mlf" type="number" inputmode="decimal" step="0.25"></div></label>
+      </div>
+    </div>
+  </section>
+
+  <aside class="side">
+    <div class="tag">
+      <div class="lab" id="tCanal">Preço sugerido</div>
+      <div class="price" id="tPrice">R$ 0,00</div>
+      <div class="sub" id="tSub">por unidade</div>
+      <div class="bar" id="bar"></div>
+      <div class="leg" id="leg"></div>
+      <div class="sum">
+        <div>Custo<strong id="sCusto">R$ 0</strong></div>
+        <div>Taxas<strong id="sTaxa">R$ 0</strong></div>
+        <div class="g">Lucro<strong id="sLucro">R$ 0</strong></div>
+      </div>
+      <button class="btn" id="copy" type="button">Copiar resumo para o WhatsApp</button>
+      <div class="toast" id="toast" role="status"></div>
+    </div>
+    <p class="note">Os números que abrem a página são um exemplo (bola de Natal de 45 g). Troque pelos da sua peça.</p>
+    <button class="btn" id="reset" type="button" style="background:transparent;color:var(--ink);border:1.5px solid var(--line)">Voltar ao exemplo</button>
+  </aside>
+</main>
+
+<footer class="pad">
+  <div class="in">
+    <div><strong>Calculadora do Barba 3D</strong><br><span style="color:#cfcfc8;font-size:14px">Feita para a galera dos grupos. Dica, preço e oferta de impressão 3D todo dia.</span></div>
+    <a href="https://instagram.com/barbacast3d">@barbacast3d no Instagram</a>
+  </div>
+</footer>
+
+<script>
+{
+const PR=[["Bambu Lab A1 mini",80],["Bambu Lab A1",95],["Bambu Lab P1S",110],["Bambu Lab P2S",130],["Bambu Lab X1C",120],["Bambu Lab H2D",200],["Anycubic Kobra 3",120],["Anycubic Kobra S1",130],["Anycubic Kobra S1 Max",180],["Creality K1 / K1C",150],["Creality K2 Plus",250],["Creality Ender 3 V3",120],["Flashforge AD5M",100],["Flashforge Creator 5",180],["Snapmaker U1",150],["Outra (digite o consumo)",120]];
+const CH=["Direto (Pix/WhatsApp)","Shopee","Mercado Livre Clássico","Mercado Livre Premium"];
+const SHOP=[[0,.20,4],[80,.14,16],[100,.14,20],[200,.14,26]];
+const DEF={g:45,kg:100,h:3.5,min:10,ext:3,qt:1,pr:"Bambu Lab A1",w:95,kwh:1.05,val:4000,vida:5000,man:.3,mo:30,fal:10,luc:100,imp:0,mlc:13,mlp:17,mlf:6.5,ch:0};
+const ids=Object.keys(DEF).filter(k=>k!=="ch");
+let st={...DEF};
+try{const s=JSON.parse(localStorage.getItem("calc3d")||"null");if(s)st={...DEF,...s}}catch(e){}
+const $=id=>document.getElementById(id);
+const brl=v=>"R$ "+(isFinite(v)?v:0).toLocaleString("pt-BR",{minimumFractionDigits:2,maximumFractionDigits:2});
+$("pr").innerHTML=PR.map(p=>`<option>${p[0]}</option>`).join("");
+$("chips").innerHTML=CH.map((c,i)=>`<button type="button" data-i="${i}">${c}</button>`).join("");
+function load(){ids.forEach(k=>{$(k).value=st[k]});}
+function num(k){const v=parseFloat($(k).value);return isFinite(v)?v:0}
+function fee(c,p){
+  const imp=num("imp")/100;
+  if(c===0)return p*imp;
+  if(c===1){let t=SHOP[0];for(const s of SHOP)if(p>=s[0])t=s;return p*t[1]+t[2]+p*imp}
+  const com=(c===2?num("mlc"):num("mlp"))/100;return p*com+(p<79?num("mlf"):0)+p*imp;
+}
+function solve(c,base){
+  const imp=num("imp")/100,r=x=>Math.ceil(x+0.1)-0.1;
+  if(c===0)return r(base/(1-imp));
+  if(c===1){
+    for(let i=0;i<SHOP.length;i++){const s=SHOP[i],nx=SHOP[i+1];let p=(base+s[2])/(1-s[1]-imp);p=Math.max(p,s[0]);p=r(p);if(!nx||p<nx[0])return p}
+  }
+  const com=(c===2?num("mlc"):num("mlp"))/100;
+  const p1=r((base+num("mlf"))/(1-com-imp));
+  if(p1<79)return p1;
+  return r(Math.max(79,base/(1-com-imp)));
+}
+function calc(){
+  const qt=Math.max(1,num("qt"));
+  const fal=1+num("fal")/100,h=num("h");
+  const mat=num("g")/1000*num("kg")*fal;
+  const ene=h*num("w")/1000*num("kwh")*fal;
+  const des=h*(num("val")/Math.max(1,num("vida"))+num("man"))*fal;
+  const mo=num("min")/60*num("mo");
+  const ext=num("ext");
+  const custo=(mat+ene+des+mo)/qt+ext;
+  const base=custo*(1+num("luc")/100);
+  return {parts:[["Filamento",mat/qt,"#F5C800"],["Luz",ene/qt,"#7fb7ff"],["Desgaste",des/qt,"#b08cff"],["Seu tempo",mo/qt,"#ff9f43"],["Extras",ext,"#9aa0a6"]],custo,base};
+}
+function render(){
+  ids.forEach(k=>{st[k]=$(k).value});
+  try{localStorage.setItem("calc3d",JSON.stringify(st))}catch(e){}
+  const {parts,custo,base}=calc(),c=+st.ch;
+  const rows=CH.map((n,i)=>{const p=solve(i,base),f=fee(i,p);return {n,p,f,l:p-f-custo}});
+  const cur=rows[c];
+  document.querySelectorAll("#chips button").forEach(b=>b.setAttribute("aria-pressed",+b.dataset.i===c));
+  $("tCanal").textContent="Preço sugerido · "+cur.n;$("mCanal").textContent=cur.n;
+  $("tPrice").textContent=brl(cur.p);$("mPrice").textContent=brl(cur.p);
+  $("tSub").textContent="por unidade · margem real de "+(cur.p?Math.round(cur.l/cur.p*100):0)+"% sobre a venda";
+  const all=[...parts,["Taxas e imposto",cur.f,"#ff6b5b"],["Lucro",cur.l,"#4fd17a"]];
+  $("bar").innerHTML=all.map(a=>a[1]>0?`<i style="width:${a[1]/cur.p*100}%;background:${a[2]}" title="${a[0]}"></i>`:"").join("");
+  $("leg").innerHTML=all.map(a=>`<b style="background:${a[2]}"></b><span>${a[0]}</span><span>${brl(a[1])}</span>`).join("");
+  $("sCusto").textContent=brl(custo);$("sTaxa").textContent=brl(cur.f);$("sLucro").textContent=brl(cur.l);
+  $("tab").innerHTML="<thead><tr><th>Canal</th><th>Preço</th><th>Taxas</th><th>Lucro</th></tr></thead><tbody>"+rows.map((r,i)=>`<tr class="${i===c?"on":""}"><td>${r.n}</td><td>${brl(r.p)}</td><td class="neg">${brl(r.f)}</td><td class="${r.l>=0?"pos":"neg"}">${brl(r.l)}</td></tr>`).join("")+"</tbody>";
+}
+$("pr").addEventListener("change",()=>{const p=PR.find(x=>x[0]===$("pr").value);if(p)$("w").value=p[1];render()});
+ids.forEach(k=>$(k).addEventListener("input",render));
+$("chips").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;st.ch=+b.dataset.i;render()});
+$("reset").addEventListener("click",()=>{st={...DEF};load();render()});
+$("copy").addEventListener("click",async()=>{
+  const {custo}=calc(),c=+st.ch,p=$("tPrice").textContent;
+  const txt=`🖨️ Preço da peça 3D\nFilamento: ${st.g} g · Impressão: ${st.h} h\nCusto por unidade: ${brl(custo)}\nPreço sugerido (${CH[c]}): ${p}\nLucro: ${$("sLucro").textContent}\n\nCalcule a sua na Calculadora do Barba 3D:\nhttps://barbacast.github.io/calculadora/`;
+  try{await navigator.clipboard.writeText(txt);$("toast").textContent="Copiado! É só colar no WhatsApp."}catch(e){$("toast").textContent="Não deu para copiar aqui. Selecione o preço e copie à mão."}
+});
+load();render();
+}
+</script>
+
+</body>
+</html>
